@@ -1,0 +1,1 @@
+{"name":"splash-grove","private":true,"scripts":{"dev":"node server.mjs"}}

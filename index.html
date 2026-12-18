@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Splash Grove</title>
+<link rel="stylesheet" href="style.css">
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="laurel" viewBox="0 0 36 80">
+<g stroke="#99430c" stroke-width="1.35" stroke-linejoin="round" fill="url(#gold)">
+<path d="M34 76Q3 57 15 20" fill="none" stroke-width="4"/>
+<path d="M34 76Q3 57 15 20" fill="none" stroke="#ffd945" stroke-width="2"/>
+<path id="leaf" d="M15 23Q11 9 27 2Q28 17 15 23Z"/>
+<path d="M12 38Q-1 33 4 15Q15 22 12 38ZM12 41Q13 26 29 24Q26 38 12 41ZM15 55Q0 51 1 36Q15 40 15 55ZM17 57Q12 42 27 37Q28 49 17 57ZM26 70Q10 72 5 56Q20 56 26 70ZM27 69Q17 57 31 49Q35 60 27 69Z"/>
+</g></symbol>
+<symbol id="foldedMap" viewBox="0 0 64 64"><path d="M4 13L20 6V50L4 57ZM24 6L40 14V58L24 50ZM44 14L60 7V51L44 58Z"/></symbol>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff974"/><stop offset=".56" stop-color="#ffcb0c"/><stop offset="1" stop-color="#ff8307"/></linearGradient>
+<symbol id="coin" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="url(#gold)" stroke="#993d05" stroke-width="6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#db7b00" stroke-width="5"/><path fill="#fff8ad" d="M54 18L29 56H46L41 81L72 42H54Z"/></symbol>
+<symbol id="star" viewBox="0 0 100 100"><path d="M43 10Q50 -2 57 10L69 32 92 36Q103 39 94 49L77 66 80 89Q81 100 69 95L50 85 29 95Q18 99 20 86L23 65 6 48Q-2 38 10 36L32 32Z" fill="url(#gold)" stroke="#a7490b" stroke-width="5" stroke-linejoin="round"/><path d="M13 43L37 39 49 16" fill="none" stroke="#fffca1" stroke-width="6" stroke-linecap="round"/></symbol>
+<symbol id="cup" viewBox="0 0 100 100"><g fill="url(#gold)" stroke="#a85211" stroke-width="4" stroke-linejoin="round"><path d="M26 19H4Q6 56 34 58V48Q18 45 16 29H26M74 19H96Q94 56 66 58V48Q82 45 84 29H74"/><path d="M20 9H80Q80 58 57 64L58 77 76 83V92H24V83L42 77 43 64Q20 58 20 9Z"/></g><path d="M31 19Q32 39 38 45" stroke="#fffba3" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="broken" viewBox="0 0 100 100"><path fill="#ff3858" stroke="#850e3a" stroke-width="4" stroke-linejoin="round" d="M44 21C19 -11 -16 32 15 60L44 88 54 58 32 46Z M58 21C85 -11 116 32 85 60L54 88 68 54 46 42Z"/><path d="M15 35Q14 22 26 22" stroke="#ffbcbf" stroke-width="7" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="expired" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffecbc" stroke="#ff334c" stroke-width="10"/><path d="M50 20V50L68 64" fill="none" stroke="#75273a" stroke-width="9" stroke-linecap="round"/></symbol>
+<symbol id="next" viewBox="0 0 64 64"><path d="M8 23H33V10Q33 5 38 9L59 29Q62 32 59 35L38 55Q33 59 33 54V41H8Q4 41 4 37V27Q4 23 8 23Z"/></symbol>
+<symbol id="play" viewBox="0 0 64 64"><path d="M16 11Q16 4 23 8L56 28Q62 32 56 36L23 56Q16 60 16 53Z"/></symbol>
+<symbol id="again" viewBox="0 0 64 64"><path d="M50 22A21 21 0 1 0 52 40" stroke="white" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M58 5V29H34Z"/></symbol>
+</defs></svg>
+<canvas></canvas>
+<button id="start" hidden aria-label="Play"><svg viewBox="0 0 64 64"><use href="#play"/></svg></button>
+<section id="reveal" hidden><div class="wood"><i></i><b></b></div><button aria-label="Continue"><svg viewBox="0 0 64 64"><use href="#play"/></svg></button></section>
+<section id="map" hidden>
+<div id="chapter" class="wood"><i></i><b></b></div>
+<button id="back" aria-label="Previous episode">‹</button>
+<div id="route">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="road" d="M10 78 Q30 57 50 78 T90 78 Q99 49 90 21 Q70 42 50 21 T10 21" fill="none" stroke="#974514" stroke-width="6"/><path d="M10 78 Q30 57 50 78 T90 78 Q99 49 90 21 Q70 42 50 21 T10 21" fill="none" stroke="#ffe192" stroke-width="5"/><path d="M10 78 Q30 57 50 78 T90 78 Q99 49 90 21 Q70 42 50 21 T10 21" fill="none" stroke="#fffbe0" stroke-width="1.4" stroke-dasharray="2 2"/></svg>
+<div id="nodes"></div></div>
+<button id="forward" aria-label="Next episode">›</button>
+</section>
+<header>
+<button id="exampleMap" aria-label="Back to map"><svg viewBox="0 0 64 64"><use href="#foldedMap"/></svg></button>
+<div id="episode" class="wood"><i></i><b></b></div>
+<div id="mission" class="wood"><b></b><i></i><span></span><strong></strong></div>
+<div id="totals" aria-label="Campaign totals">
+<div class="wood"><svg><use href="#coin"/></svg><span id="campaignScore" aria-label="Campaign score"></span></div>
+<div class="wood record"><svg><use href="#star"/></svg><span id="campaignStars" aria-label="Stars collected"></span></div>
+</div>
+<div id="scores"><div class="wood"><svg><use href="#coin"/></svg><span id="score">0</span></div>
+<div class="wood record"><svg><use href="#cup"/></svg><span id="best">0</span></div></div>
+<div class="wood timer"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#ffbd27" stroke="#8c4113" stroke-width="4"/><circle cx="32" cy="32" r="23" fill="#fff9df"/><path d="M32 16V32L44 38" fill="none" stroke="#8e431c" stroke-width="6" stroke-linecap="round"/></svg><div id="track"><div id="bar"></div></div><span id="time">60</span></div>
+<nav>
+<button id="audio" aria-label="Sound"><svg viewBox="0 0 64 64"><path d="M5 23H17L31 11Q35 8 35 13V51Q35 56 31 53L17 41H5Z"/><g stroke="white" fill="none" stroke-width="5" stroke-linecap="round"><path id="waves" d="M43 22Q51 32 43 42M51 14Q66 32 51 50"/><path id="cross" d="M43 24L58 40M58 24L43 40"/></g></svg></button>
+<button id="pause" aria-label="Pause"><svg viewBox="0 0 64 64"><rect x="13" y="10" width="14" height="44" rx="5"/><rect x="37" y="10" width="14" height="44" rx="5"/></svg></button>
+</nav></header>
+<div id="combo" hidden>Combo! <b></b></div>
+<div id="overlay" hidden><div class="wood panel">
+<div id="badge"><svg><use href="#cup"/></svg><em></em></div>
+<div id="status"></div>
+<div id="summary"><i></i><span></span></div>
+<div id="result"><svg><use href="#coin"/></svg><span></span></div>
+<div id="high"><svg><use href="#cup"/></svg><span></span></div>
+<button id="home" aria-label="Map"><svg viewBox="0 0 64 64"><use href="#foldedMap"/></svg></button>
+<button id="go" aria-label="Resume"><svg viewBox="0 0 64 64"><use href="#play"/></svg></button>
+<button id="retry" aria-label="Restart"><svg viewBox="0 0 64 64"><use href="#again"/></svg></button>
+</div></div>
+<script src="sound.js"></script><script src="campaign.js"></script><script src="juice.js"></script><script src="space.js"></script><script src="game.js"></script>
