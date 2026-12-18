@@ -43,6 +43,7 @@ function reset(){
   comboBanner.hidden=true
   setup()
   volcanoDeck=[]
+  lastBounceWave=-1
   fruit=[];effects=[];trails=[];pointers.clear()
   state='ready';elapsed=score=wave=clock=0;nextWave=0
   $('#overlay').hidden=true
@@ -100,7 +101,7 @@ const formations=[
   {motion:'cascade', lanes:'AFAF'},
   {motion:'eruption', lanes:'AAAB'}
 ]
-let volcanoDeck=[],lastFormation
+let volcanoDeck=[],lastFormation,lastBounceWave
 function volcanoWave(){
   const {slot}=mission
   if(!volcanoDeck.length){
@@ -132,6 +133,7 @@ function volcanoWave(){
     const stagger=motion==='cascade'?.13:motion==='fountain'?.09:0
     const delay=stagger*(direction>0?i:lanes.length-1-i)
     const peak=high+(motion==='twins'?0:(i%2)*.15)
+    if(motion==='bounce'&&id===0)f.reboundReady=true
     f.volcano={motion,duration,drift,delay,peak,lane:.06+.88*(i+.5)/lanes.length}
     placeVolcano(f,0)
   }
@@ -150,7 +152,23 @@ function placeVolcano(f,dt){
   if(motion==='eruption')lift=1-Math.pow(2*t-1,4)
   const sway=motion==='sway'?Math.sin(phase*9):Math.cos(phase*Math.PI)
   const x=W*(lane+drift*sway)
-  const y=H+f.r-(H*(1-peak)+f.r)*lift
+  let y=H+f.r-(H*(1-peak)+f.r)*lift
+  if(f.reboundReady!==undefined){
+    // Anchor both arcs to the visible floor, even after a screen rotation.
+    const floor=H*.96-f.r*.91
+    const u=t<.55?t/.55:(t-.55)/.45
+    const start=t<.55?H+f.r:floor
+    const height=(floor-H*peak)*(t<.55?1:.85)
+    y=start+(floor-start)*u-4*u*(1-u)*height
+    if(f.reboundReady&&t>=.55){
+      f.reboundReady=false
+      f.bouncedAt=clock
+      if(state==='play'&&lastBounceWave!==f.wave){
+        sound.spring()
+        lastBounceWave=f.wave
+      }
+    }
+  }
   if(dt){f.vx=(x-f.x)/dt;f.vy=(y-f.y)/dt}
   f.x=x;f.y=y
   return phase>=1||(t>.65&&onGround(f))
@@ -529,6 +547,13 @@ function drawFruit(f){
     c.scale(S*.001,S*.001);c.beginPath();c.moveTo(-24,-16);c.lineTo(0,7);c.lineTo(24,-16);c.closePath()
     c.fillStyle='#ffe933';c.strokeStyle='#874001';c.lineJoin='round';c.lineWidth=5;c.stroke();c.fill();c.restore()
   }
+  if(f.reboundReady!==undefined){
+    const since=clock-f.bouncedAt
+    bounceFlash(f.x,H*.96,r,since)
+    if(f.reboundReady||since<.65){
+      bounceBadge(f.x-r*.77,f.y+r*.51,r*.57,f.reboundReady)
+    }
+  }
   const max=f.maxHp||f.hp
   if(max>1){
     const w=r*1.5,h=S*.024
@@ -627,12 +652,66 @@ function comboDemo(){
     for(const x of fingers)demoHand(x,line(x),r/75)
   }
 }
+// The violet V arrow counts rebounds separately from the orange hit bar.
+function bounceBadge(x,y,size,available){
+  c.save()
+  c.translate(x,y)
+  c.scale(size,size)
+  c.fillStyle=available?'#6329ca':'#472d57'
+  c.strokeStyle=available?'#f1daff':'#c1aec9';c.lineWidth=.07
+  c.beginPath();c.roundRect(-.88,-.47,1.76,.94,.27);c.fill();c.stroke()
+  c.strokeStyle=available?'#91ffff':'#ccb9ce'
+  c.lineWidth=.084;c.lineJoin='round';c.lineCap='round'
+  c.beginPath()
+  c.moveTo(-.72,-.17);c.lineTo(-.45,.16);c.lineTo(-.11,-.27)
+  c.moveTo(-.33,-.26);c.lineTo(-.11,-.27);c.lineTo(-.09,-.06)
+  c.moveTo(-.64,.28);c.lineTo(-.24,.28)
+  c.stroke()
+  c.fillStyle='white';c.font='1000 .7px system-ui'
+  c.textAlign='center';c.textBaseline='middle'
+  c.fillText(available?'1':'0',.4,-.02)
+  c.restore()
+}
+function bounceFlash(x,y,r,age){
+  if(!(age>=0&&age<=.46))return
+  c.save();c.translate(x,y)
+  const t=age/.46
+  c.globalAlpha*=1-t
+  c.strokeStyle='#baffff';c.lineWidth=r*.08
+  c.beginPath();c.ellipse(0,0,r*(.75+t),r*.09,0,0,Math.PI*2);c.stroke()
+  for(const dir of [-1,1]){
+    c.scale(dir,1)
+    sparkle(r*(1+t*.36),-r*(.1+t*.7),r*.26)
+  }
+  c.restore()
+}
+function bounceDemo(){
+  const t=clock%3.9,x=W*.74,ground=H*.683
+  const r=Math.min(S*.087,W*.101),rest=ground-.91*r
+  const age=t-1.35,u=clamp(age/1.62)
+  const lift=age<0?1-clamp((t-.35))**2:4*u*(1-u)
+  const y=rest-lift*H*.22
+  const apple={id:0,x,y,r,angle:.1*Math.sin(t*4),hp:1}
+  c.save();c.translate(x,ground)
+  c.fillStyle='#36145eaa'
+  c.beginPath();c.ellipse(0,0,r*1.55,r*.12,0,0,Math.PI*2);c.fill()
+  if(u===1)groundSplat(apple,age-1.62)
+  c.restore()
+  if(u<1){
+    drawFruit(apple)
+    bounceBadge(x,y-r*1.33,r*.74,age<0)
+    bounceFlash(x,ground,r,age)
+  }
+  if(u===1)label('−1 ♥',x,ground-r*1.18,S*.072)
+}
+
 function demo(){
   if(mission.space)return spaceDemo()
   if(mission.pair)return comboDemo()
   const {target,goal,episode}=mission
   const warn=level===2||level===31
-  const mx=warn?W*.34:W*.5,my=H*.49
+  if(episode===6)bounceDemo()
+  const mx=episode===6?W*.265:warn?W*.34:W*.5,my=H*.49
   const r=Math.min(S*.112,W*(warn?.092:.123))
   const swings=episode===3?2:episode===6?3+Number(mission.slot>=3):1
   const t=clock%(swings*1.38+.8)

@@ -111,6 +111,12 @@ const sound=(()=>{
       note(250,.22,.25,'triangle',t,42)
       for(let i=0;i<4;i++)note(420-i*55,.08,.09,'sine',t+i*.035,90)
     },
+    spring(){
+      if(!ctx)return
+      const t=ctx.currentTime
+      note(165,.27,.19,'sine',t,815)
+      note(330,.19,.062,'triangle',t,1280)
+    },
     bounce(){
       if(!ctx)return
       const t=ctx.currentTime
