@@ -550,8 +550,8 @@ function drawFruit(f){
   if(f.reboundReady!==undefined){
     const since=clock-f.bouncedAt
     bounceFlash(f.x,H*.96,r,since)
-    if(f.reboundReady||since<.65){
-      bounceBadge(f.x-r*.77,f.y+r*.51,r*.57,f.reboundReady)
+    if(f.reboundReady){
+      bounceBadge(f.x-r*.77,f.y+r*.51,r*.57)
     }
   }
   const max=f.maxHp||f.hp
@@ -653,14 +653,14 @@ function comboDemo(){
   }
 }
 // The violet V arrow counts rebounds separately from the orange hit bar.
-function bounceBadge(x,y,size,available){
+function bounceBadge(x,y,size){
   c.save()
   c.translate(x,y)
   c.scale(size,size)
-  c.fillStyle=available?'#6329ca':'#472d57'
-  c.strokeStyle=available?'#f1daff':'#c1aec9';c.lineWidth=.07
+  c.fillStyle='#6329ca'
+  c.strokeStyle='#f1daff';c.lineWidth=.07
   c.beginPath();c.roundRect(-.88,-.47,1.76,.94,.27);c.fill();c.stroke()
-  c.strokeStyle=available?'#91ffff':'#ccb9ce'
+  c.strokeStyle='#91ffff'
   c.lineWidth=.084;c.lineJoin='round';c.lineCap='round'
   c.beginPath()
   c.moveTo(-.72,-.17);c.lineTo(-.45,.16);c.lineTo(-.11,-.27)
@@ -669,7 +669,7 @@ function bounceBadge(x,y,size,available){
   c.stroke()
   c.fillStyle='white';c.font='1000 .7px system-ui'
   c.textAlign='center';c.textBaseline='middle'
-  c.fillText(available?'1':'0',.4,-.02)
+  c.fillText('1',.4,-.02)
   c.restore()
 }
 function bounceFlash(x,y,r,age){
@@ -699,7 +699,7 @@ function bounceDemo(){
   c.restore()
   if(u<1){
     drawFruit(apple)
-    bounceBadge(x,y-r*1.33,r*.74,age<0)
+    if(age<0)bounceBadge(x,y-r*1.33,r*.74)
     bounceFlash(x,ground,r,age)
   }
   if(u===1)label('−1 ♥',x,ground-r*1.18,S*.072)
