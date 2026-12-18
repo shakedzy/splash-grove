@@ -138,7 +138,7 @@ function results(done){
       paper.style.cssText='left:'+random(0,99)+'%;background:'+colors[i%9]+';animation-delay:'+random(0,1.1)+'s;animation-duration:'+random(1.6,3.6)+'s'
       overlay.prepend(paper)
     }
-    const rank=mission.boss?starRank():saveStars()
+    const rank=previous==='victory'?starRank():saveStars()
     $('#status').textContent='★'.repeat(rank)+'☆'.repeat(3-rank)
     if(finale){
       theme(8)

@@ -274,7 +274,7 @@ function cut(f,angle,stroke){
     if(f.item)f.item.mark="hit"
     stroke.count++
     if(mission.pair?stroke.count===2:mission.target<0||f.id===mission.target)earned++
-    progressHUD()
+    if(mission.episode!==6||earned<mission.goal)progressHUD()
     if(mission.pair&&stroke.count===2){
       $('#mission span').animate([{color:'#99ff6a',transform:'scale(1.28)'},{color:'white',transform:'scale(1)'}],360)
     }
@@ -304,11 +304,11 @@ function addPoints(f,value){
   }
   effects.push({x:f.x,y:f.y,vx:0,vy:-S*.29,label:'+'+value,life:.72})
   if(earned>=mission.goal){
-    if(mission.boss){
+    if(mission.boss||mission.episode===6){
       saveStars()
       state='victory'
       pointers.clear()
-      fruit=[]
+      if(mission.boss)fruit=[]
       outroTime=0
       sound.music(false)
     }else overlay(true)
@@ -796,8 +796,14 @@ function frame(now){
   if(state==='ready'||state==='play'){update(dt);draw()}
   else if(state==='victory'){
     clock+=dt;outroTime+=dt
+    if(!mission.boss){
+      // Let the winning apple separate before revealing the final count.
+      fruit=fruit.filter(f=>!f.dead&&!advance(f,dt))
+      shield=Math.max(0,shield-dt)
+      if(outroTime>=.17&&outroTime-dt<.17)progressHUD()
+    }
     updateEffects(dt);draw()
-    if(outroTime>=1.05)overlay(true)
+    if(outroTime>=(mission.boss?1.05:.5))overlay(true)
   }
   else if(state==='done'&&mission.boss&&earned===mission.goal){
     outroTime+=dt
