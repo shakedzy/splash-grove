@@ -1,0 +1,46 @@
+Splash Grove — Noncommercial License
+
+Copyright (c) 2026 Shaked Zychlinski. All rights reserved except as expressly
+granted below.
+
+Scope
+
+This license applies to Splash Grove and every part of it in which the
+copyright holder owns or controls rights, including the source code, game
+logic, artwork, sprites, music, sound effects, and documentation.
+
+Limited permission
+
+You may play the game, run it locally, and make private copies and private
+modifications for personal, noncommercial recreation or study. Keep this
+license and all copyright notices with those copies. No permission to
+redistribute, sublicense, or publicly host the game is granted here.
+
+No commercial use
+
+All commercial use is prohibited. This restriction covers direct and
+indirect commercial use, in whole or in part, whether the material is
+unchanged, modified, adapted, extracted, or incorporated into another work.
+It applies even if users pay nothing and no profit is realized.
+
+Prohibited uses include, without limitation:
+
+- Selling, renting, licensing, or bundling the game or any part of it.
+- Using it in a paid, subscription-based, ad-supported, sponsored, or
+  otherwise monetized product, service, website, channel, video, or event.
+- Using it for advertising, marketing, promotion, fundraising for a business,
+  lead generation, or any other purpose intended to confer a commercial
+  advantage on anyone.
+- Using it in business operations, paid instruction, client work, commercial
+  research or development, or training or improving commercial AI models.
+
+Limits and termination
+
+These terms grant no rights in third-party materials and do not restrict
+rights that applicable law makes independent of this license. They do not
+override separate rights granted under GitHub's Terms of Service. All
+permissions under this license terminate automatically upon breach.
+
+The material is provided as is, without warranties of any kind. To the
+extent permitted by applicable law, the copyright holder is not liable
+for damages arising from its use.

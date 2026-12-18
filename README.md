@@ -13,3 +13,7 @@ With Node.js installed, run `npm run dev` and open [the local game](http://local
 ## Deployment
 
 Pushes to `main` run the [Pages workflow](.github/workflows/pages.yml). It checks the JavaScript syntax and publishes the static game files to GitHub Pages.
+
+## License
+
+**All commercial use is prohibited**, including indirect monetization, business use, and commercial use of modified versions or individual assets. Personal play and private noncommercial study are permitted. See the [Splash Grove Noncommercial License](LICENSE.txt) for the full terms.

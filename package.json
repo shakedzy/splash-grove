@@ -1,1 +1,1 @@
-{"name":"splash-grove","private":true,"scripts":{"dev":"node server.mjs"}}
+{"name":"splash-grove","private":true,"license":"SEE LICENSE IN LICENSE.txt","scripts":{"dev":"node server.mjs"}}
