@@ -27,7 +27,7 @@ jobs:
         run: |
           for file in *.js; do node --check "$file"; done
           mkdir site
-          cp LICENSE.txt index.html style.css campaign.js game.js juice.js sound.js space.js fruits.png grove.png pirate.png skies.png worlds.png site/
+          cp LICENSE.txt index.html favicon.svg style.css campaign.js game.js juice.js sound.js space.js fruits.png grove.png pirate.png skies.png worlds.png site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
